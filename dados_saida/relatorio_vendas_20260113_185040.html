@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Relatório de Vendas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#0f172a;
+    --card:#111827;
+    --primary:#38bdf8;
+    --secondary:#6366f1;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:radial-gradient(circle at top,#1e293b,#020617);
+    color:var(--text);
+    padding:40px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    background:linear-gradient(145deg,#020617,#020617);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 60px rgba(56,189,248,.25);
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+    text-align:center;
+    font-size:2.8em;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.timestamp{
+    text-align:center;
+    margin-top:8px;
+    color:var(--muted);
+}
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin:50px 0;
+}
+
+.kpi-card{
+    background:linear-gradient(145deg,#020617,#111827);
+    border:1px solid #1f2933;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.kpi-card:hover{
+    transform:translateY(-6px) scale(1.02);
+    box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.kpi-card i{
+    font-size:32px;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.kpi-label{
+    font-size:.9em;
+    color:var(--muted);
+}
+
+.kpi-value{
+    font-size:2.2em;
+    font-weight:700;
+    margin-top:8px;
+}
+
+.chart-section{
+    margin-top:60px;
+}
+
+.chart-section h2{
+    font-size:1.6em;
+    color:var(--primary);
+    border-left:5px solid var(--primary);
+    padding-left:15px;
+}
+
+.chart-grid{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    gap:25px;
+}
+
+.chart-grid img{
+    width:100%;
+    border-radius:14px;
+    transition:.4s;
+}
+
+.chart-grid img:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 25px rgba(56,189,248,.5);
+}
+
+table{
+    width:100%;
+    margin-top:25px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#020617;
+    color:var(--primary);
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #1f2933;
+}
+
+tr:hover{
+    background:#020617;
+}
+
+.footer{
+    text-align:center;
+    margin-top:70px;
+    padding-top:30px;
+    border-top:1px solid #1f2933;
+    color:var(--muted);
+}
+
+/* LOADER */
+.loader{
+    position:fixed;
+    inset:0;
+    background:#020617;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.loader div{
+    width:60px;
+    height:60px;
+    border:6px solid #1f2933;
+    border-top:6px solid var(--primary);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader"><div></div></div>
+
+<div class="container" style="display:none" id="content">
+
+<h1><i class="fa-solid fa-chart-line"></i> Relatório de Vendas</h1>
+<p class="timestamp">Gerado em: 13/01/2026 às 18:50</p>
+
+<div class="kpi-grid">
+
+<div class="kpi-card">
+<i class="fa-solid fa-sack-dollar"></i>
+<div class="kpi-label">Faturamento Total</div>
+<div class="kpi-value" data-value="751580">0</div>
+</div>
+
+<div class="kpi-card">
+<i class="fa-solid fa-cart-shopping"></i>
+<div class="kpi-label">Total de Vendas</div>
+<div class="kpi-value" data-value="249">0</div>
+</div>
+
+<div class="kpi-card">
+<i class="fa-solid fa-receipt"></i>
+<div class="kpi-label">Ticket Médio</div>
+<div class="kpi-value" data-value="3018.393574297189">0</div>
+</div>
+
+<div class="kpi-card">
+<i class="fa-solid fa-trophy"></i>
+<div class="kpi-label">Melhor Vendedor</div>
+<div class="kpi-value" style="font-size:1.3em">Lucas Rocha</div>
+</div>
+
+</div>
+
+<div class="chart-section">
+<h2>📈 Análises Visuais</h2>
+<div class="chart-grid">
+<img src="grafico_vendedores.png">
+<img src="grafico_produtos.png">
+<img src="grafico_evolucao.png">
+</div>
+</div>
+
+<div class="chart-section">
+<h2>👥 Ranking de Vendedores</h2>
+<table>
+<thead>
+<tr>
+<th>Vendedor</th>
+<th>Faturamento</th>
+<th>Nº Vendas</th>
+<th>Ticket Médio</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-user"></i> Lucas Rocha</td>
+<td>R$ 194,050.00</td>
+<td>58</td>
+<td>R$ 3,345.69</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-user"></i> Ana Pereira</td>
+<td>R$ 162,760.00</td>
+<td>43</td>
+<td>R$ 3,785.12</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-user"></i> Maria Souza</td>
+<td>R$ 157,310.00</td>
+<td>46</td>
+<td>R$ 3,419.78</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-user"></i> João Silva</td>
+<td>R$ 118,830.00</td>
+<td>48</td>
+<td>R$ 2,475.62</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-user"></i> Carlos Lima</td>
+<td>R$ 118,630.00</td>
+<td>54</td>
+<td>R$ 2,196.85</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="footer">
+<p><strong>Relatório gerado automaticamente</strong></p>
+<p>Sistema de Automação de Relatórios</p>
+<p>Desenvolvido por <b>Kaylan Izaac</b></p>
+</div>
+
+</div>
+
+<script>
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    const content = document.getElementById('content');
+    loader.style.display = 'none';
+    content.style.display = 'block';
+
+    // Contadores animados apenas para números
+    document.querySelectorAll('.kpi-value[data-value]').forEach(el => {
+        let target = parseFloat(el.dataset.value);
+        if(isNaN(target)) target = 0;
+        let count = 0;
+        let step = target / 60;
+        let interval = setInterval(() => {
+            count += step;
+            if(count >= target){
+                el.innerText = target.toLocaleString('pt-BR',{minimumFractionDigits:0});
+                clearInterval(interval);
+            } else {
+                el.innerText = Math.floor(count).toLocaleString('pt-BR');
+            }
+        }, 25);
+    });
+});
+</script>
+
+</body>
+</html>
